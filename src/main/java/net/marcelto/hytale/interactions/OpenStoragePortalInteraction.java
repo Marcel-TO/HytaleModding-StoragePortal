@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -65,6 +66,7 @@ public class OpenStoragePortalInteraction extends SimpleBlockInteraction {
       @Nonnull InteractionType type,
       @Nonnull InteractionContext context,
       @Nullable ItemStack itemInHand,
+      @Nonnull ChunkGrid chunkGrid,
       @Nonnull Vector3i pos,
       @Nonnull CooldownHandler cooldownHandler) {
     final Ref<EntityStore> ref = context.getEntity();
@@ -96,5 +98,6 @@ public class OpenStoragePortalInteraction extends SimpleBlockInteraction {
       @Nonnull InteractionContext context,
       @Nullable ItemStack itemInHand,
       @Nonnull World world,
+      @Nonnull ChunkGrid chunkGrid,
       @Nonnull Vector3i targetBlock) {}
 }

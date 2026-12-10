@@ -184,24 +184,27 @@ public final class PortalBlock {
     final Object transition = new Object();
     PENDING_ANIMATIONS.put(key, transition);
     try {
-      HytaleServer.SCHEDULED_EXECUTOR.schedule(
-          () -> {
-            if (!key.world().isAlive()) {
-              PENDING_ANIMATIONS.remove(key, transition);
-              return;
-            }
-            try {
-              key.world()
-                  .execute(
-                      () ->
-                          finishAnimation(key, transition, portalKey, transitionState, idleState));
-            } catch (SkipSentryException e) {
-              PENDING_ANIMATIONS.remove(key, transition);
-              LOGGER.atFine().log("World is shutting down, skipped the portal idle handoff");
-            }
-          },
-          delayMillis,
-          TimeUnit.MILLISECONDS);
+      HytaleServer.get()
+          .getTaskScheduler()
+          .schedule(
+              () -> {
+                if (!key.world().isAlive()) {
+                  PENDING_ANIMATIONS.remove(key, transition);
+                  return;
+                }
+                try {
+                  key.world()
+                      .execute(
+                          () ->
+                              finishAnimation(
+                                  key, transition, portalKey, transitionState, idleState));
+                } catch (SkipSentryException e) {
+                  PENDING_ANIMATIONS.remove(key, transition);
+                  LOGGER.atFine().log("World is shutting down, skipped the portal idle handoff");
+                }
+              },
+              delayMillis,
+              TimeUnit.MILLISECONDS);
     } catch (RejectedExecutionException e) {
       PENDING_ANIMATIONS.remove(key, transition);
       LOGGER.atWarning().withCause(e).log("Could not schedule the portal idle handoff");
